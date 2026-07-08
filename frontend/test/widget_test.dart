@@ -12,6 +12,6 @@ void main() {
 
     expect(find.text('RageReceipt'), findsOneWidget);
     expect(find.text('Generate Receipt'), findsOneWidget);
-    expect(find.text('Rant'), findsOneWidget);
+    expect(find.text('What happened?'), findsOneWidget);
   });
 }

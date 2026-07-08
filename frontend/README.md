@@ -5,8 +5,8 @@ Flutter web/PWA shell for the RageReceipt MVP.
 ## Run
 
 ```bash
-flutter pub get
-flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000/api
+/Users/tanvir/dev/flutter/bin/flutter pub get
+/Users/tanvir/dev/flutter/bin/flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000/api
 ```
 
 The Phase 0 frontend checks the backend health route only. Receipt generation,

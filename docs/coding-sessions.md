@@ -57,18 +57,20 @@ Frontend phases:
 
 ```bash
 cd frontend
-flutter analyze
-flutter test
+/Users/tanvir/dev/flutter/bin/flutter analyze
+/Users/tanvir/dev/flutter/bin/flutter test
 ```
 
-If Flutter is not installed on the machine, record that blocker in this tracker and still run all backend checks.
+On this machine, the Flutter SDK is at `/Users/tanvir/dev/flutter`. If Flutter
+is unavailable in a future environment, record that blocker in this tracker and
+still run all backend checks.
 
 Full final verification:
 
 ```bash
 backend/.venv/bin/python -m pytest -q
 backend/.venv/bin/ruff check backend
-cd frontend && flutter analyze && flutter test
+cd frontend && /Users/tanvir/dev/flutter/bin/flutter analyze && /Users/tanvir/dev/flutter/bin/flutter test
 ```
 
 ## Phase 1: Backend Data Model, Schemas, Auth, And Password Reset
@@ -215,8 +217,8 @@ backend/.venv/bin/ruff check backend
 
 ```bash
 cd frontend
-flutter analyze
-flutter test
+/Users/tanvir/dev/flutter/bin/flutter analyze
+/Users/tanvir/dev/flutter/bin/flutter test
 ```
 
 Also run backend checks after any API contract adjustment:
@@ -260,7 +262,7 @@ backend/.venv/bin/ruff check backend
 ```bash
 backend/.venv/bin/python -m pytest -q
 backend/.venv/bin/ruff check backend
-cd frontend && flutter analyze && flutter test
+cd frontend && /Users/tanvir/dev/flutter/bin/flutter analyze && /Users/tanvir/dev/flutter/bin/flutter test
 ```
 
 Manual smoke test:

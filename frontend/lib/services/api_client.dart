@@ -26,7 +26,7 @@ class ApiClient {
     final response = await _httpClient.get(_healthUri());
 
     if (response.statusCode != 200) {
-      throw ApiException('Health check failed');
+      throw const ApiException('Health check failed');
     }
 
     return HealthStatus.fromJson(

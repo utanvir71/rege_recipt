@@ -97,15 +97,15 @@ Install Flutter, then from the repo root:
 
 ```bash
 cd frontend
-flutter pub get
-flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000/api
+/Users/tanvir/dev/flutter/bin/flutter pub get
+/Users/tanvir/dev/flutter/bin/flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000/api
 ```
 
 Run Flutter tests:
 
 ```bash
 cd frontend
-flutter test
+/Users/tanvir/dev/flutter/bin/flutter test
 ```
 
 The Flutter shell only checks backend health in Phase 0. It does not call AI or
