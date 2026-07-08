@@ -1,0 +1,54 @@
+# Project Structure
+
+```txt
+ragereceipt/
+  backend/
+    app/
+      main.py
+      core/config.py
+      core/security.py
+      db/session.py
+      db/models.py
+      db/migrations/
+      api/routes_auth.py
+      api/routes_receipts.py
+      api/routes_payments.py
+      api/routes_public.py
+      services/grok_client.py
+      services/receipt_generator.py
+      services/template_fallback.py
+      services/usage_limiter.py
+      services/entitlements.py
+      services/safety.py
+      services/lemon_squeezy.py
+    tests/
+    requirements.txt
+  frontend/
+    lib/
+      main.dart
+      app.dart
+      screens/
+      widgets/
+      services/api_client.dart
+      models/
+    test/
+    web/
+    pubspec.yaml
+  templates/
+    receipt_templates.json
+    phrase_pools.json
+  deploy/
+    docker-compose.example.yml
+    nginx.example.conf
+  sql/
+    schema.sql
+  docs/
+  AGENTS.md
+  README.md
+  LICENSE
+  .env.example
+  .gitignore
+  pytest.ini
+```
+
+MVP should be small. Do not create complex microservices.

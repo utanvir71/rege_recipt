@@ -1,0 +1,9 @@
+{
+  "name": "RageReceipt",
+  "short_name": "RageReceipt",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f8f8f6",
+  "theme_color": "#d8343a",
+  "description": "RageReceipt"
+}

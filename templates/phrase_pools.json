@@ -1,0 +1,27 @@
+{
+  "section_labels": [
+    "Violation",
+    "Charge",
+    "Condition",
+    "Damage",
+    "Evidence",
+    "Fine",
+    "Diagnosis",
+    "Rating",
+    "Recommended Action",
+    "Status"
+  ],
+  "safe_actions": [
+    "hydrate and do not text",
+    "sleep before becoming a villain",
+    "cancel the emotional subscription",
+    "update your CV quietly",
+    "mute, breathe, and become expensive"
+  ],
+  "footers": [
+    "Case dismissed after one deep breath.",
+    "Please keep your peace and the receipt.",
+    "No further action until snacks are secured.",
+    "This document expires after a nap."
+  ]
+}

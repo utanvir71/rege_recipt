@@ -1,0 +1,1 @@
+"""RageReceipt FastAPI backend package."""

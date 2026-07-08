@@ -1,0 +1,79 @@
+{
+  "layout_types": [
+    {
+      "layout_type": "receipt",
+      "example_format_names": [
+        "Emotional Damage Receipt",
+        "Petty Purchase Proof"
+      ]
+    },
+    {
+      "layout_type": "review",
+      "example_format_names": [
+        "One-Star Experience Review",
+        "Customer Feedback From The Edge"
+      ]
+    },
+    {
+      "layout_type": "warning_label",
+      "example_format_names": [
+        "Warning Label For This Situation",
+        "Handle With Dramatic Care"
+      ]
+    },
+    {
+      "layout_type": "ticket",
+      "example_format_names": [
+        "Emotional Parking Citation",
+        "Disturbance Ticket"
+      ]
+    },
+    {
+      "layout_type": "invoice",
+      "example_format_names": [
+        "Invoice For Emotional Labor",
+        "Petty Accounting Statement"
+      ]
+    },
+    {
+      "layout_type": "report",
+      "example_format_names": [
+        "Incident Report",
+        "Internal Chaos Memo"
+      ]
+    },
+    {
+      "layout_type": "prescription",
+      "example_format_names": [
+        "Prescription For Not Texting",
+        "Tiny Recovery Plan"
+      ]
+    },
+    {
+      "layout_type": "certificate",
+      "example_format_names": [
+        "Certificate Of Surviving This",
+        "Achievement In Not Exploding"
+      ]
+    },
+    {
+      "layout_type": "notice",
+      "example_format_names": [
+        "Official Notice Of Being Done",
+        "Cease And Desist From My Peace"
+      ]
+    },
+    {
+      "layout_type": "scorecard",
+      "example_format_names": [
+        "Drama Scorecard",
+        "Performance Review For This Nonsense"
+      ]
+    }
+  ],
+  "section_limits": {
+    "min": 3,
+    "max": 7
+  },
+  "tone": "funny, short, not cruel"
+}
