@@ -15,8 +15,8 @@ Current status:
 | Phase | Status | Notes |
 | --- | --- | --- |
 | Phase 1: Backend data model, schemas, auth, and password reset | `done` | Implementation commit `9625d3c`. Required Phase 1 tests: 31 passed. Full backend suite: 35 passed. `ruff check backend`: passed. |
-| Phase 2: Paid entitlement, usage limits, and Lemon Squeezy | `next session` | Start here after verified Phase 1 commit `9625d3c`. |
-| Phase 3: Safety, template fallback, Grok, and receipt APIs | `in queue` | Start only after Phase 2 is done and verified. |
+| Phase 2: Paid entitlement, usage limits, and Lemon Squeezy | `done` | Implementation commit `b3c80fa`. Required Phase 2 tests: 33 passed. Full backend suite: 70 passed. `ruff check backend`: passed. |
+| Phase 3: Safety, template fallback, Grok, and receipt APIs | `next session` | Start here after verified Phase 2 commit `b3c80fa`. |
 | Phase 4: Flutter paid app flow and generated card layouts | `in queue` | Start only after Phase 3 is done and verified. |
 | Phase 5: Weekly Best, deployment docs, and final smoke test | `in queue` | Start only after Phase 4 is done and verified. |
 
