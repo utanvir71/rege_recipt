@@ -7,13 +7,44 @@ Base path: `/api`
 `POST /auth/register`
 - email
 - password
+- password must be 8 to 128 characters
+- returns a seven-day bearer access token
 
 `POST /auth/login`
 - email
-- password
+- password, max 128 characters
+- returns a seven-day bearer access token
+
+Register/login response:
+```json
+{
+  "access_token": "jwt",
+  "token_type": "bearer",
+  "expires_in_seconds": 604800
+}
+```
 
 `GET /auth/me`
-- returns user profile and entitlement
+- requires `Authorization: Bearer <token>`
+- returns the authenticated user profile
+
+```json
+{
+  "id": "uuid",
+  "email": "user@example.com",
+  "is_admin": false,
+  "created_at": "2026-07-14T00:00:00Z"
+}
+```
+
+`POST /auth/password-reset/request`
+- accepts `{ "email": "user@example.com" }`
+- always returns the same message to prevent account enumeration
+- sends SMTP email when configured; logs the reset link as a local fallback
+
+`POST /auth/password-reset/confirm`
+- accepts `{ "token": "...", "new_password": "8 to 128 characters" }`
+- reset tokens expire after one hour, are single-use, and are stored only as hashes
 
 ## Receipts
 

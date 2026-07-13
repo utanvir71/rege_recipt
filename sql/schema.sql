@@ -6,6 +6,16 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS password_reset_tokens (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  token_hash TEXT UNIQUE NOT NULL,
+  expires_at TEXT NOT NULL,
+  used_at TEXT,
+  created_at TEXT NOT NULL,
+  FOREIGN KEY(user_id) REFERENCES users(id)
+);
+
 CREATE TABLE IF NOT EXISTS entitlements (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL,
@@ -13,7 +23,7 @@ CREATE TABLE IF NOT EXISTS entitlements (
   status TEXT NOT NULL,
   provider TEXT,
   provider_customer_id TEXT,
-  provider_subscription_id TEXT,
+  provider_subscription_id TEXT UNIQUE,
   current_period_end TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
@@ -28,6 +38,9 @@ CREATE TABLE IF NOT EXISTS receipts (
   layout_type TEXT NOT NULL,
   format_name TEXT NOT NULL,
   generation_provider TEXT NOT NULL,
+  provider_token_input INTEGER,
+  provider_token_output INTEGER,
+  provider_latency_ms INTEGER,
   visibility TEXT NOT NULL DEFAULT 'private',
   submitted_for_weekly INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL,
@@ -95,7 +108,7 @@ CREATE TABLE IF NOT EXISTS lemon_squeezy_subscriptions (
 
 CREATE TABLE IF NOT EXISTS lemon_squeezy_webhook_events (
   id TEXT PRIMARY KEY,
-  provider_event_id TEXT UNIQUE,
+  provider_event_id TEXT UNIQUE NOT NULL,
   event_name TEXT NOT NULL,
   processed INTEGER NOT NULL DEFAULT 0,
   raw_payload TEXT NOT NULL,
@@ -105,3 +118,8 @@ CREATE TABLE IF NOT EXISTS lemon_squeezy_webhook_events (
 
 CREATE INDEX IF NOT EXISTS idx_usage_user_created ON usage_events(user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_receipts_user_created ON receipts(user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_password_reset_user ON password_reset_tokens(user_id);
+CREATE INDEX IF NOT EXISTS idx_entitlements_user ON entitlements(user_id);
+CREATE INDEX IF NOT EXISTS idx_weekly_public_user ON weekly_public_receipts(user_id);
+CREATE INDEX IF NOT EXISTS idx_lemon_orders_user ON lemon_squeezy_orders(user_id);
+CREATE INDEX IF NOT EXISTS idx_lemon_subscriptions_user ON lemon_squeezy_subscriptions(user_id);

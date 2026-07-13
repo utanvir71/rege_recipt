@@ -10,6 +10,15 @@ SQLite MVP. Keep schema portable.
 - created_at DATETIME
 - is_admin BOOLEAN DEFAULT 0
 
+## password_reset_tokens
+
+- id TEXT PRIMARY KEY
+- user_id TEXT NOT NULL
+- token_hash TEXT UNIQUE NOT NULL
+- expires_at DATETIME NOT NULL
+- used_at DATETIME
+- created_at DATETIME NOT NULL
+
 ## entitlements
 
 - id TEXT PRIMARY KEY
@@ -18,7 +27,7 @@ SQLite MVP. Keep schema portable.
 - status TEXT NOT NULL
 - provider TEXT
 - provider_customer_id TEXT
-- provider_subscription_id TEXT
+- provider_subscription_id TEXT UNIQUE
 - current_period_end DATETIME
 - created_at DATETIME
 - updated_at DATETIME
@@ -32,6 +41,9 @@ SQLite MVP. Keep schema portable.
 - layout_type TEXT NOT NULL
 - format_name TEXT NOT NULL
 - generation_provider TEXT NOT NULL
+- provider_token_input INTEGER
+- provider_token_output INTEGER
+- provider_latency_ms INTEGER
 - visibility TEXT NOT NULL DEFAULT 'private'
 - submitted_for_weekly BOOLEAN DEFAULT 0
 - created_at DATETIME
@@ -92,7 +104,7 @@ SQLite MVP. Keep schema portable.
 ## lemon_squeezy_webhook_events
 
 - id TEXT PRIMARY KEY
-- provider_event_id TEXT UNIQUE
+- provider_event_id TEXT UNIQUE NOT NULL
 - event_name TEXT NOT NULL
 - processed BOOLEAN DEFAULT 0
 - raw_payload TEXT NOT NULL
