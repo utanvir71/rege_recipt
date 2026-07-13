@@ -1,3 +1,6 @@
+import pytest
+from pydantic import ValidationError
+
 from app.core.config import Settings
 
 
@@ -26,3 +29,12 @@ def test_settings_repr_masks_secret_values():
 
     for secret in secrets.values():
         assert secret not in rendered
+
+
+def test_payment_variant_ids_must_be_distinct():
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            lemon_squeezy_monthly_variant_id="1001",
+            lemon_squeezy_yearly_variant_id="1001",
+        )

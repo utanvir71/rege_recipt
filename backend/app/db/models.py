@@ -153,6 +153,9 @@ class LemonSqueezyOrder(Base):
     amount_cents: Mapped[int | None] = mapped_column(Integer)
     currency: Mapped[str | None] = mapped_column(String)
     status: Mapped[str | None] = mapped_column(String)
+    provider_updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
     raw_payload: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now, nullable=False
@@ -166,12 +169,16 @@ class LemonSqueezySubscription(Base):
     id: Mapped[str] = mapped_column(String, primary_key=True, default=new_id)
     user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
     provider_subscription_id: Mapped[str | None] = mapped_column(String, unique=True)
+    provider_order_id: Mapped[str | None] = mapped_column(String)
     provider_customer_id: Mapped[str | None] = mapped_column(String)
     variant_id: Mapped[str | None] = mapped_column(String)
     plan: Mapped[str | None] = mapped_column(String)
     status: Mapped[str | None] = mapped_column(String)
     renews_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    provider_updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
     raw_payload: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now, nullable=False

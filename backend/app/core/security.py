@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 from datetime import UTC, datetime, timedelta
 
 import jwt
@@ -60,3 +61,18 @@ def decode_access_token(token: str, settings: Settings) -> str:
 
 def hash_reset_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+def verify_lemon_squeezy_signature(
+    raw_body: bytes,
+    signature: str | None,
+    settings: Settings,
+) -> bool:
+    if signature is None or settings.lemon_squeezy_webhook_secret is None:
+        return False
+    expected = hmac.new(
+        settings.lemon_squeezy_webhook_secret.get_secret_value().encode(),
+        raw_body,
+        hashlib.sha256,
+    ).hexdigest()
+    return hmac.compare_digest(expected, signature)

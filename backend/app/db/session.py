@@ -29,8 +29,38 @@ engine = create_database_engine(settings)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
+def initialize_database(database_engine: Engine) -> None:
+    Base.metadata.create_all(bind=database_engine)
+    if database_engine.dialect.name != "sqlite":
+        return
+
+    with database_engine.begin() as connection:
+        additive_columns = {
+            "lemon_squeezy_orders": {
+                "provider_updated_at": "DATETIME",
+            },
+            "lemon_squeezy_subscriptions": {
+                "provider_order_id": "VARCHAR",
+                "provider_updated_at": "DATETIME",
+            },
+        }
+        for table_name, expected_columns in additive_columns.items():
+            existing_columns = {
+                row[1]
+                for row in connection.exec_driver_sql(
+                    f"PRAGMA table_info({table_name})"
+                )
+            }
+            for column_name, column_type in expected_columns.items():
+                if column_name not in existing_columns:
+                    connection.exec_driver_sql(
+                        f"ALTER TABLE {table_name} "
+                        f"ADD COLUMN {column_name} {column_type}"
+                    )
+
+
 def init_database() -> None:
-    Base.metadata.create_all(bind=engine)
+    initialize_database(engine)
 
 
 def get_db() -> Iterator[Session]:

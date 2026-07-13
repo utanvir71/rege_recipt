@@ -2,6 +2,9 @@
 
 SQLite MVP. Keep schema portable.
 
+Startup performs additive SQLite upgrades for Phase 2 provider-order and
+provider-timestamp columns so existing Phase 1 databases remain usable.
+
 ## users
 
 - id TEXT PRIMARY KEY
@@ -83,6 +86,7 @@ SQLite MVP. Keep schema portable.
 - amount_cents INTEGER
 - currency TEXT
 - status TEXT
+- provider_updated_at DATETIME
 - raw_payload TEXT
 - created_at DATETIME
 
@@ -91,12 +95,14 @@ SQLite MVP. Keep schema portable.
 - id TEXT PRIMARY KEY
 - user_id TEXT
 - provider_subscription_id TEXT UNIQUE
+- provider_order_id TEXT
 - provider_customer_id TEXT
 - variant_id TEXT
 - plan TEXT
 - status TEXT
 - renews_at DATETIME
 - ends_at DATETIME
+- provider_updated_at DATETIME
 - raw_payload TEXT
 - created_at DATETIME
 - updated_at DATETIME
@@ -104,7 +110,7 @@ SQLite MVP. Keep schema portable.
 ## lemon_squeezy_webhook_events
 
 - id TEXT PRIMARY KEY
-- provider_event_id TEXT UNIQUE NOT NULL
+- provider_event_id TEXT UNIQUE NOT NULL (SHA-256 digest of the signed raw body)
 - event_name TEXT NOT NULL
 - processed BOOLEAN DEFAULT 0
 - raw_payload TEXT NOT NULL

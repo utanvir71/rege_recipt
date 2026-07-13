@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     lemon_squeezy_webhook_secret: SecretStr | None = None
     lemon_squeezy_monthly_variant_id: str | None = None
     lemon_squeezy_yearly_variant_id: str | None = None
+    lemon_squeezy_success_url: str | None = None
+    lemon_squeezy_cancel_url: str | None = None
 
     frontend_api_base_url: str = Field(
         default="http://localhost:8000/api",
@@ -62,6 +64,8 @@ class Settings(BaseSettings):
         "lemon_squeezy_webhook_secret",
         "lemon_squeezy_monthly_variant_id",
         "lemon_squeezy_yearly_variant_id",
+        "lemon_squeezy_success_url",
+        "lemon_squeezy_cancel_url",
         mode="before",
     )
     @classmethod
@@ -69,6 +73,14 @@ class Settings(BaseSettings):
         if value == "":
             return None
         return value
+
+    @model_validator(mode="after")
+    def payment_variant_ids_are_distinct(self) -> "Settings":
+        monthly = self.lemon_squeezy_monthly_variant_id
+        yearly = self.lemon_squeezy_yearly_variant_id
+        if monthly is not None and monthly == yearly:
+            raise ValueError("Lemon Squeezy variant IDs must be distinct")
+        return self
 
 
 @lru_cache

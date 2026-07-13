@@ -33,6 +33,13 @@ def test_settings() -> Settings:
         database_url="sqlite://",
         jwt_secret_key="test-jwt-secret-that-is-long-enough",
         frontend_base_url="https://app.example.test",
+        lemon_squeezy_store_id="store-1",
+        lemon_squeezy_api_key="test-lemon-api-key",
+        lemon_squeezy_webhook_secret="test-webhook-secret",
+        lemon_squeezy_monthly_variant_id="1001",
+        lemon_squeezy_yearly_variant_id="1002",
+        lemon_squeezy_success_url="https://app.example.test/payment/success",
+        lemon_squeezy_cancel_url="https://app.example.test/payment/cancel",
     )
 
 

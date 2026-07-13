@@ -97,6 +97,12 @@ Admin-only later:
 
 `POST /payments/checkout`
 
+- requires `Authorization: Bearer <token>`
+- creates a Lemon Squeezy hosted checkout for the selected variant
+- sends the authenticated local `user_id` as checkout custom data
+- returns `503` when payment settings are incomplete
+- returns `502` when Lemon Squeezy cannot create the checkout
+
 Request:
 ```json
 {
@@ -112,11 +118,42 @@ Response:
 ```
 
 `POST /payments/lemonsqueezy/webhook`
-- receives provider webhooks
-- verifies signature
-- updates entitlements
+
+- public provider callback; does not use bearer authentication
+- verifies the `X-Signature` HMAC-SHA256 against the exact raw body
+- verifies `X-Event-Name` matches `meta.event_name`
+- stores each distinct raw body once using its SHA-256 digest as the idempotency key
+- upserts supported orders, subscriptions, and entitlements
+- ignores provider state events older than the stored provider `updated_at`
+- deactivates entitlements when a subscription moves to an unsupported variant
+- keeps a cancelled subscription entitled until its provider `ends_at` time
+- marks failed payments and refunds inactive immediately
+- restores an eligible subscription after payment success or recovery
+
+Response:
+```json
+{
+  "status": "processed|duplicate"
+}
+```
 
 ## Usage
 
 `GET /usage/me`
-- returns current plan, quota, used count, reset time
+
+- requires `Authorization: Bearer <token>`
+- counts successful receipt-generation events from the current UTC day
+- both supporter plans have a limit of 10 receipts per UTC day
+- an unpaid user receives an inactive result with a zero limit
+
+Paid response example:
+```json
+{
+  "plan": "supporter_monthly_1_usd",
+  "entitlement_status": "active",
+  "limit": 10,
+  "used": 3,
+  "remaining": 7,
+  "reset_at": "2026-07-15T00:00:00Z"
+}
+```

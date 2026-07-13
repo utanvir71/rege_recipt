@@ -163,6 +163,8 @@ backend/.venv/bin/ruff check backend
 - Add deterministic template fallback that returns valid flexible card schema.
 - Implement Grok client with timeout, one retry, strict JSON parsing, and no raw user-facing provider errors.
 - Implement receipt generation orchestration in the required order: auth, rant length, safety, entitlement, quota, Grok, fallback, receipt insert, usage insert.
+- Use the Phase 2 atomic quota reservation before generation; complete it only
+  after receipt persistence and release it on every failed generation path.
 - Reject rants over 500 chars with `422`.
 - Store token/usage metadata when available.
 - Implement receipt history and soft delete.

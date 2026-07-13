@@ -3,7 +3,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from app.api import routes_auth, routes_payments, routes_public, routes_receipts
+from app.api import (
+    routes_auth,
+    routes_payments,
+    routes_public,
+    routes_receipts,
+    routes_usage,
+)
 from app.core.config import get_settings
 from app.db.session import SessionLocal, init_database
 
@@ -22,6 +28,7 @@ app.include_router(routes_auth.router, prefix=settings.api_prefix)
 app.include_router(routes_receipts.router, prefix=settings.api_prefix)
 app.include_router(routes_payments.router, prefix=settings.api_prefix)
 app.include_router(routes_public.router, prefix=settings.api_prefix)
+app.include_router(routes_usage.router, prefix=settings.api_prefix)
 
 
 @app.get("/health", tags=["health"])

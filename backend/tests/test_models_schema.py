@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.core.config import Settings
 from app.db.models import Base
 from app.db.models import PasswordResetToken
-from app.db.session import create_database_engine
+from app.db.session import create_database_engine, initialize_database
 
 
 EXPECTED_TABLES = {
@@ -102,6 +102,59 @@ def test_sqlite_engine_enforces_foreign_keys():
         )
         with pytest.raises(IntegrityError):
             db.commit()
+
+
+def test_initialize_database_adds_provider_order_id_to_phase_one_database():
+    engine = create_engine("sqlite:///:memory:")
+    with engine.begin() as connection:
+        connection.exec_driver_sql(
+            """
+            CREATE TABLE lemon_squeezy_orders (
+              id TEXT PRIMARY KEY,
+              provider_order_id TEXT UNIQUE
+            )
+            """
+        )
+        connection.exec_driver_sql(
+            """
+            CREATE TABLE lemon_squeezy_subscriptions (
+              id TEXT PRIMARY KEY,
+              provider_subscription_id TEXT UNIQUE
+            )
+            """
+        )
+        connection.exec_driver_sql(
+            """
+            INSERT INTO lemon_squeezy_orders (
+              id, provider_order_id
+            ) VALUES ('legacy-order', 'order-1')
+            """
+        )
+        connection.exec_driver_sql(
+            """
+            INSERT INTO lemon_squeezy_subscriptions (
+              id, provider_subscription_id
+            ) VALUES ('legacy-row', 'subscription-1')
+            """
+        )
+
+    initialize_database(engine)
+
+    subscription_columns = {
+        column["name"]
+        for column in inspect(engine).get_columns("lemon_squeezy_subscriptions")
+    }
+    order_columns = {
+        column["name"]
+        for column in inspect(engine).get_columns("lemon_squeezy_orders")
+    }
+    with engine.connect() as connection:
+        stored_id = connection.exec_driver_sql(
+            "SELECT id FROM lemon_squeezy_subscriptions"
+        ).scalar_one()
+    assert {"provider_order_id", "provider_updated_at"} <= subscription_columns
+    assert "provider_updated_at" in order_columns
+    assert stored_id == "legacy-row"
 
 
 def test_orm_and_reference_sql_have_matching_schema_metadata():

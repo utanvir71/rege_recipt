@@ -24,6 +24,12 @@ Before generation, backend must check:
 - current daily usage count
 - cooldown/rate limit if needed
 
+The generation orchestrator must use the atomic reservation operation, which
+serializes the count-and-reserve step for SQLite. It must complete the
+reservation as `receipt_generated` only after the receipt is stored, or release
+it when generation fails. Reservations older than five minutes expire so a
+crashed request cannot consume quota for the rest of the UTC day.
+
 ## Counting rules
 
 A receipt counts when:
@@ -43,7 +49,9 @@ Unpaid users:
 - Return an entitlement-required response with checkout options.
 
 Paid users:
-- Count receipts created since start of current UTC day.
+- Atomically reserve a slot before Grok or template work begins.
+- Count completed receipts created since the start of the current UTC day.
+- Include live reservations when deciding whether another request may start.
 
 ## Abuse protection
 
